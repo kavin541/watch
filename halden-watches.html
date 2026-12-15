@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Watch Co. | Automatic watches, made to be worn daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dial:#E8ECF2;      /* pale steel */
+    --paper:#F6F8FB;
+    --ink:#0D1A33;       /* deep navy */
+    --ink-soft:#4A5670;
+    --cobalt:#1F4BD8;
+    --brass:#B48A45;
+    --line:#CBD3E0;
+    --head:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Newsreader",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--head);font-stretch:125%;font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:17px}
+  .nav ul{display:flex;gap:30px;list-style:none;font-family:var(--head);font-size:15px;font-weight:500}
+  .nav a{text-decoration:none;color:var(--ink-soft)}
+  .nav a:hover{color:var(--ink)}
+  .btn{display:inline-block;font-family:var(--head);font-weight:600;font-size:16px;padding:14px 26px;border-radius:2px;text-decoration:none;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:background .2s,color .2s}
+  .btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:72px 0 88px}
+  .hero h1{font-family:var(--head);font-stretch:125%;font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.01em;margin-bottom:26px}
+  .hero p{max-width:30em;color:var(--ink-soft);font-size:21px;margin-bottom:36px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .clockface{position:relative;display:grid;place-items:center;background:var(--dial);border-radius:50%;aspect-ratio:1;max-width:520px;margin-left:auto;width:100%;overflow:hidden}
+  .clockface svg{width:78%;height:auto;margin:-6% 0}
+  .timestamp{position:absolute;bottom:9%;font-family:var(--head);font-size:14px;font-weight:500;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+  /* sections */
+  section{padding:88px 0}
+  h2{font-family:var(--head);font-stretch:112%;font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin-bottom:14px}
+  .lede{color:var(--ink-soft);max-width:34em;margin-bottom:52px}
+
+  /* collection */
+  .collection{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .piece{display:flex;flex-direction:column}
+  .piece .shot{background:var(--dial);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;margin-bottom:18px;transition:background .25s}
+  .piece:hover .shot{background:#dde3ee}
+  .piece .shot svg{height:112%;width:auto}
+  .piece h3{font-family:var(--head);font-weight:700;font-size:20px;line-height:1.2}
+  .piece .spec{color:var(--ink-soft);font-size:16px;margin:4px 0 10px}
+  .piece .price{font-family:var(--head);font-weight:600;font-size:17px;margin-top:auto;font-variant-numeric:tabular-nums}
+
+  /* craft */
+  .craft{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+  dl{border-top:1px solid var(--ink)}
+  dl div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  dt{font-family:var(--head);font-weight:600;font-size:16px}
+  dd{color:var(--ink-soft)}
+
+  /* voice call-out */
+  .voice{background:var(--cobalt);color:#fff;padding:80px 0}
+  .voice .inner{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .voice h2{color:#fff}
+  .voice p{color:#dbe4ff;max-width:32em}
+  .asks{list-style:none;border-left:2px solid rgba(255,255,255,.35);padding-left:26px;display:grid;gap:14px;font-size:20px}
+  .asks li::before{content:"\201C"}
+  .asks li::after{content:"\201D"}
+
+  footer{padding:44px 0;color:var(--ink-soft);font-size:16px}
+  footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .craft,.voice .inner{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:760px){
+    body{font-size:18px}
+    .nav ul{display:none}
+    .hero{grid-template-columns:1fr;padding:44px 0 56px}
+    .clockface{margin:0 auto;max-width:360px}
+    section{padding:60px 0}
+    dl div{grid-template-columns:1fr;gap:4px}
+  }
+  @media (max-width:480px){
+    .grid{grid-template-columns:1fr}
+    .piece .shot{aspect-ratio:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">HALDEN</a>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#help">Ask us</a></li>
+    </ul>
+    <a class="btn ghost" href="#collection">Shop watches</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Watches built to be worn every day.</h1>
+      <p>Swiss automatic movements, sapphire crystal and steel cases that survive the commute. Made in small batches and covered for five years.</p>
+      <div class="actions">
+        <a class="btn" href="#collection">See the collection</a>
+        <a class="btn ghost" href="#help">Ask about sizing</a>
+      </div>
+    </div>
+    <div class="clockface" aria-label="A live Halden watch showing the current time">
+      <div id="heroWatch"></div>
+      <div class="timestamp" id="stamp"></div>
+    </div>
+  </div>
+
+  <section class="collection" id="collection">
+    <div class="wrap">
+      <h2>The collection</h2>
+      <p class="lede">Four watches, one movement family. Every case is 316L steel with a sapphire front and a 100 m water resistance rating.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="wrap craft">
+      <div>
+        <h2>What goes into one</h2>
+        <p class="lede" style="margin-bottom:0">Each watch is assembled, regulated and timed on the bench for 48 hours before it ships.</p>
+      </div>
+      <dl>
+        <div><dt>Movement</dt><dd>Swiss automatic, 38-hour power reserve, hacking seconds</dd></div>
+        <div><dt>Case</dt><dd>316L stainless steel, 38 mm wide, 10.4 mm thick</dd></div>
+        <div><dt>Crystal</dt><dd>Domed sapphire with anti-reflective coating on the inside</dd></div>
+        <div><dt>Strap</dt><dd>Italian leather or steel bracelet, quick-release spring bars</dd></div>
+        <div><dt>Warranty</dt><dd>Five years, including free servicing in the first two</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="voice" id="help">
+    <div class="wrap inner">
+      <div>
+        <h2>Talk to us instead of typing.</h2>
+        <p>Open the voice assistant at the bottom right of this page and ask a question out loud. It can answer on sizing, straps, delivery, returns and servicing.</p>
+      </div>
+      <ul class="asks">
+        <li>Will a 38 mm watch fit a 16 cm wrist?</li>
+        <li>How long does delivery take?</li>
+        <li>What does the warranty cover?</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>&copy; <span id="yr"></span> Halden Watch Co.</span>
+    <span>Free shipping and 30-day returns on every order</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Draw a watch as SVG from a few parameters
+  function watch(c){
+    var cx=100, cy=150, s='';
+    s+='<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+c.name+' watch">';
+    // straps
+    s+='<rect x="64" y="-10" width="72" height="124" rx="10" fill="'+c.strap+'"/>';
+    s+='<rect x="64" y="186" width="72" height="124" rx="10" fill="'+c.strap+'"/>';
+    for(var i=0;i<5;i++){
+      s+='<circle cx="100" cy="'+(262+i*0)+'" r="0"/>';
+    }
+    // crown
+    s+='<rect x="170" y="143" width="9" height="14" rx="2" fill="'+c.metal+'"/>';
+    // case, bezel, dial
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="76" fill="'+c.metal+'"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="69" fill="'+c.bezel+'"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="63" fill="'+c.dial+'"/>';
+    // minute ticks and hour indices
+    for(var m=0;m<60;m++){
+      var a=m*6*Math.PI/180, hr=m%5===0;
+      var r1=hr?47:56, r2=60;
+      var x1=cx+Math.sin(a)*r1, y1=cy-Math.cos(a)*r1;
+      var x2=cx+Math.sin(a)*r2, y2=cy-Math.cos(a)*r2;
+      s+='<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'" stroke="'+c.mark+'" stroke-width="'+(hr?2.6:.7)+'" stroke-linecap="butt"/>';
+    }
+    // brand text
+    s+='<text x="100" y="116" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="2.2" fill="'+c.mark+'">HALDEN</text>';
+    s+='<text x="100" y="184" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="4.2" letter-spacing="1.4" fill="'+c.mark+'" opacity=".7">AUTOMATIC</text>';
+    if(c.date){
+      s+='<rect x="130" y="144" width="14" height="12" fill="#fff" stroke="'+c.mark+'" stroke-width=".6"/>';
+      s+='<text x="137" y="153" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="8" font-weight="600" fill="#111">'+c.date+'</text>';
+    }
+    // hands
+    var h=c.time||{h:10,m:10,s:35};
+    var ha=(h.h%12)*30+h.m*.5, ma=h.m*6+h.s*.1, sa=h.s*6;
+    s+='<g data-hand="h" transform="rotate('+ha+' 100 150)"><rect x="97.6" y="114" width="4.8" height="42" rx="1.5" fill="'+c.hand+'"/></g>';
+    s+='<g data-hand="m" transform="rotate('+ma+' 100 150)"><rect x="98.2" y="96" width="3.6" height="60" rx="1.2" fill="'+c.hand+'"/></g>';
+    s+='<g data-hand="s" transform="rotate('+sa+' 100 150)"><rect x="99.3" y="92" width="1.4" height="76" fill="'+c.accent+'"/><circle cx="100" cy="150" r="3.4" fill="'+c.accent+'"/></g>';
+    s+='</svg>';
+    return s;
+  }
+
+  var pieces=[
+    {name:"Meridian 38", spec:"Cobalt dial, steel bracelet", price:"\u20B968,500",
+     metal:"#C5CCD8",bezel:"#9BA5B7",dial:"#1F4BD8",mark:"#FFFFFF",hand:"#FFFFFF",accent:"#F2C14E",strap:"#8E99AD",date:"14"},
+    {name:"Atlas", spec:"Silver dial, navy leather", price:"\u20B972,000",
+     metal:"#C5CCD8",bezel:"#9BA5B7",dial:"#EEF1F6",mark:"#0D1A33",hand:"#0D1A33",accent:"#1F4BD8",strap:"#13213F"},
+    {name:"Nocturne", spec:"Slate dial, black leather", price:"\u20B974,000",
+     metal:"#8892A5",bezel:"#3B4458",dial:"#232B3C",mark:"#E8ECF2",hand:"#E8ECF2",accent:"#E5533D",strap:"#171B24",date:"22"},
+    {name:"Solis", spec:"Ivory dial, brass hands, tan leather", price:"\u20B981,000",
+     metal:"#C5CCD8",bezel:"#A7B0C0",dial:"#F1ECDD",mark:"#3A3226",hand:"#B48A45",accent:"#B48A45",strap:"#8A5E3B"}
+  ];
+
+  var grid=document.getElementById('grid'), html='';
+  pieces.forEach(function(p){
+    html+='<article class="piece"><div class="shot">'+watch(p)+'</div><h3>'+p.name+'</h3><div class="spec">'+p.spec+'</div><div class="price">'+p.price+'</div></article>';
+  });
+  grid.innerHTML=html;
+
+  // Live hero watch
+  var hero=document.getElementById('heroWatch');
+  hero.innerHTML=watch({name:"Meridian 38",metal:"#C5CCD8",bezel:"#9BA5B7",dial:"#EEF1F6",mark:"#0D1A33",hand:"#0D1A33",accent:"#1F4BD8",strap:"#13213F",date:String(new Date().getDate())});
+  var hs=hero.querySelector('[data-hand=h]'), ms=hero.querySelector('[data-hand=m]'), ss=hero.querySelector('[data-hand=s]');
+  var stamp=document.getElementById('stamp');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tick(){
+    var d=new Date(), sec=d.getSeconds()+(reduce?0:d.getMilliseconds()/1000);
+    var min=d.getMinutes()+sec/60, hr=(d.getHours()%12)+min/60;
+    hs.setAttribute('transform','rotate('+(hr*30)+' 100 150)');
+    ms.setAttribute('transform','rotate('+(min*6)+' 100 150)');
+    ss.setAttribute('transform','rotate('+(sec*6)+' 100 150)');
+    stamp.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    if(reduce){ setTimeout(tick,1000); } else { requestAnimationFrame(tick); }
+  }
+  tick();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+
+<!-- Voice agent widget ----------------------------------------------------------------------------------------->>
+<script
+  src="https://voxly-ub2m.onrender.com/widget/v2/voice-orb.js"
+  data-agent-id="YOUR_AGENT_ID"
+  data-api-key="vx_agt_09e2edd198c2465a02f1f990"
+  data-position="bottom-right"
+  data-theme="cobalt"
+  async
+></script>
+
+
+</body>
+</html>
